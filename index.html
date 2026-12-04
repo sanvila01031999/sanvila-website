@@ -437,7 +437,129 @@
       .booking-steps { grid-template-columns: 1fr; }
       .booking-channels { grid-template-columns: 1fr; }
     }
-  </style>
+  
+    /* ── WINTER PACKAGE OFFER OVERLAY ── */
+    .winter-offer-card {
+      max-width: 720px;
+      max-height: min(92vh, 920px);
+      overflow-y: auto;
+      padding: 34px 34px 28px;
+      scrollbar-color: rgba(201,169,110,0.55) transparent;
+    }
+    .winter-offer-card h3 {
+      margin: 0 24px 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      line-height: 1.1;
+      font-weight: 400;
+      color: #f5f0e8;
+    }
+    .winter-offer-card h3 em { color: #c9a96e; }
+    .winter-offer-tagline {
+      margin: 0 0 20px !important;
+      color: #d4c6aa !important;
+      font-family: 'Cormorant Garamond', serif !important;
+      font-size: 1rem !important;
+      font-style: italic;
+    }
+    .winter-package-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      text-align: left;
+      margin: 0 0 16px;
+    }
+    .winter-package-card {
+      min-width: 0;
+      border: 1px solid rgba(201,169,110,0.38);
+      border-radius: 5px;
+      background: rgba(245,240,232,0.025);
+      padding: 18px 17px 15px;
+    }
+    .winter-package-name {
+      margin: 0 0 8px !important;
+      color: #c9a96e !important;
+      font-family: 'Jost', sans-serif !important;
+      font-size: 0.67rem !important;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .winter-package-price {
+      margin: 0 0 3px !important;
+      color: #f5f0e8 !important;
+      font-family: 'Cormorant Garamond', serif !important;
+      font-size: 2.15rem !important;
+      line-height: 1;
+    }
+    .winter-package-sessions {
+      margin: 0 0 12px !important;
+      color: #d9bd7d !important;
+      font-family: 'Jost', sans-serif !important;
+      font-size: 0.78rem !important;
+      line-height: 1.45 !important;
+    }
+    .winter-package-card ul {
+      margin: 0;
+      padding: 0 0 0 17px;
+      color: #d5cbb8;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+    .winter-package-card li { margin: 3px 0; }
+    .winter-session-note {
+      margin: 0 0 14px !important;
+      color: #9c9079 !important;
+      font-family: 'Jost', sans-serif !important;
+      font-size: 0.68rem !important;
+      line-height: 1.45 !important;
+    }
+    .winter-welcome {
+      margin: 0 0 18px !important;
+      padding: 9px 12px;
+      border: 1px solid rgba(201,169,110,0.3);
+      color: #e2c78a !important;
+      font-family: 'Jost', sans-serif !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.06em;
+    }
+    .winter-offer-actions { gap: 10px; }
+    .winter-offer-actions .btn { min-width: 155px; }
+    .winter-dismiss {
+      margin-top: 14px;
+      padding: 5px 12px;
+      background: transparent;
+      border: 0;
+      color: #9a8e79;
+      font: 0.74rem 'Jost', sans-serif;
+      cursor: pointer;
+    }
+    .winter-dismiss:hover { color: #e2c78a; }
+    .winter-products-link {
+      display: inline-block;
+      margin-top: 7px;
+      color: #c9a96e;
+      font: 0.72rem 'Jost', sans-serif;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 600px) {
+      .winter-offer-card {
+        max-height: 90vh;
+        padding: 34px 18px 22px;
+      }
+      .winter-offer-card h3 { font-size: 1.85rem; }
+      .winter-package-grid { grid-template-columns: 1fr; gap: 10px; }
+      .winter-package-card { padding: 14px 15px 12px; }
+      .winter-package-price { font-size: 1.9rem !important; }
+      .winter-package-card ul { font-size: 0.73rem; }
+      .winter-offer-actions { flex-direction: column; align-items: stretch; }
+      .winter-offer-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .products-overlay, .products-overlay-card { transition: none; }
+    }
+</style>
 </head>
 <body>
 
@@ -448,24 +570,44 @@
     <div class="ob-dot"></div>
   </div>
 
-  <!-- Products Announcement Overlay -->
-  <div class="products-overlay" id="productsOverlay">
-    <div class="products-overlay-card">
-      <button class="products-overlay-close" id="productsOverlayClose" aria-label="Close">&times;</button>
-      <p class="products-overlay-eyebrow">✦ Now In Store ✦</p>
-      <h3>Shop Our <em>Hair Care</em> Range</h3>
-      <p>Bring the salon experience home with our new professional product line, now available at Sanvila.</p>
-      <div class="products-overlay-tags">
-        <span>Shampoo</span>
-        <span>Conditioner</span>
-        <span>Hair Mask</span>
-        <span>Serum</span>
-        <span>Hair Colour</span>
+  <!-- Winter Spa Packages Announcement Overlay -->
+  <div class="products-overlay winter-offer-overlay" id="productsOverlay" role="dialog" aria-modal="true" aria-labelledby="winterOfferTitle">
+    <div class="products-overlay-card winter-offer-card">
+      <button class="products-overlay-close" id="productsOverlayClose" aria-label="Close winter package offer">&times;</button>
+      <p class="products-overlay-eyebrow">✦ SANVILA PRESENTS ✦</p>
+      <h3 id="winterOfferTitle">Winter Package <em>Offers</em></h3>
+      <p class="winter-offer-tagline">A season of warmth. A little time for you.</p>
+
+      <div class="winter-package-grid">
+        <article class="winter-package-card">
+          <p class="winter-package-name">Yearly Spa Package · 12 Months</p>
+          <p class="winter-package-price">₹9,999</p>
+          <p class="winter-package-sessions">12 spa sessions · approx. ₹833 per session</p>
+          <ul>
+            <li>1 haircut + 1 beard trim</li>
+            <li>1 complimentary Gold Facial</li>
+            <li>Valid for 12 months from purchase</li>
+          </ul>
+        </article>
+        <article class="winter-package-card">
+          <p class="winter-package-name">Half-Yearly Spa Package · 6 Months</p>
+          <p class="winter-package-price">₹5,499</p>
+          <p class="winter-package-sessions">6 spa sessions · approx. ₹917 per session</p>
+          <ul>
+            <li>1 complimentary Regular Facial</li>
+            <li>Valid for 6 months from purchase</li>
+          </ul>
+        </article>
       </div>
-      <div class="products-overlay-actions">
-        <a href="#products" class="btn btn-gold" id="productsOverlayCta">View Products</a>
-        <button class="btn btn-outline" id="productsOverlayDismiss">Maybe Later</button>
+
+      <p class="winter-session-note">Each spa session includes 60 minutes of treatment plus 10 minutes for a shower.</p>
+      <p class="winter-welcome">✦ Welcome drink with every package visit ✦</p>
+      <div class="products-overlay-actions winter-offer-actions">
+        <a href="https://wa.me/917439509302?text=Hi%20Sanvila%2C%20I%27d%20like%20to%20know%20about%20your%20winter%20spa%20packages." target="_blank" class="btn btn-gold" id="productsOverlayCta" rel="noopener noreferrer">WhatsApp to Book</a>
+        <a href="tel:+917439509302" class="btn btn-outline" id="winterOfferCall">Call +91 74395 09302</a>
       </div>
+      <button class="winter-dismiss" id="productsOverlayDismiss" type="button">Maybe later</button>
+      <div><a class="winter-products-link" id="winterProductsLink" href="#products">Explore our hair-care range</a></div>
     </div>
   </div>
 
@@ -1114,10 +1256,13 @@
       var closeBtn = document.getElementById('productsOverlayClose');
       var dismissBtn = document.getElementById('productsOverlayDismiss');
       var ctaBtn = document.getElementById('productsOverlayCta');
-      var STORAGE_KEY = 'sanvilaProductsOverlaySeen';
+      var callBtn = document.getElementById('winterOfferCall');
+      var productsLink = document.getElementById('winterProductsLink');
+      var STORAGE_KEY = 'sanvilaWinterOfferSeen';
 
       function hideOverlay() {
         overlay.classList.remove('is-visible');
+        document.body.style.overflow = '';
         try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
       }
 
@@ -1125,14 +1270,23 @@
       try { alreadySeen = sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
 
       if (!alreadySeen) {
-        setTimeout(function () { overlay.classList.add('is-visible'); }, 1200);
+        setTimeout(function () {
+          overlay.classList.add('is-visible');
+          document.body.style.overflow = 'hidden';
+          if (closeBtn) closeBtn.focus();
+        }, 1200);
       }
 
-      closeBtn.addEventListener('click', hideOverlay);
-      dismissBtn.addEventListener('click', hideOverlay);
-      ctaBtn.addEventListener('click', hideOverlay);
+      if (closeBtn) closeBtn.addEventListener('click', hideOverlay);
+      if (dismissBtn) dismissBtn.addEventListener('click', hideOverlay);
+      if (ctaBtn) ctaBtn.addEventListener('click', hideOverlay);
+      if (callBtn) callBtn.addEventListener('click', hideOverlay);
+      if (productsLink) productsLink.addEventListener('click', hideOverlay);
       overlay.addEventListener('click', function (e) {
         if (e.target === overlay) hideOverlay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-visible')) hideOverlay();
       });
     })();
   </script>
