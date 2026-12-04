@@ -543,6 +543,51 @@
       font: 0.72rem 'Jost', sans-serif;
       text-underline-offset: 3px;
     }
+    .winter-products-link + .winter-products-link { margin-left: 16px; }
+    /* ── SALON PRICE GUIDE ── */
+    .price-guide { background: #100e0c; }
+    .price-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .price-guide-card {
+      padding: 26px 28px;
+      border: 1px solid rgba(201,169,110,0.28);
+      background: rgba(245,240,232,0.018);
+    }
+    .price-guide-card h3 {
+      margin: 0 0 16px;
+      color: #c9a96e;
+      font: 400 1.55rem 'Cormorant Garamond', serif;
+    }
+    .price-guide-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 18px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(201,169,110,0.14);
+      color: #e8e1d5;
+      font: 0.88rem 'Jost', sans-serif;
+    }
+    .price-guide-row:last-child { border-bottom: 0; }
+    .price-guide-row strong {
+      flex: 0 0 auto;
+      color: #d9bd7d;
+      font-weight: 500;
+      text-align: right;
+    }
+    .price-guide-note {
+      max-width: 980px;
+      margin: 18px auto 0;
+      color: #9c9079;
+      font: 0.78rem/1.6 'Jost', sans-serif;
+    }
+    .price-guide-cta { margin-top: 22px; text-align: center; }
+    .price-guide-cta a { text-underline-offset: 3px; }
     @media (max-width: 600px) {
       .winter-offer-card {
         max-height: 90vh;
@@ -555,6 +600,10 @@
       .winter-package-card ul { font-size: 0.73rem; }
       .winter-offer-actions { flex-direction: column; align-items: stretch; }
       .winter-offer-actions .btn { width: 100%; }
+      .winter-products-link + .winter-products-link { margin-left: 0; }
+      .price-guide-grid { grid-template-columns: 1fr; gap: 14px; }
+      .price-guide-card { padding: 21px 18px; }
+      .price-guide-row { font-size: 0.82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .products-overlay, .products-overlay-card { transition: none; }
@@ -607,7 +656,10 @@
         <a href="tel:+917439509302" class="btn btn-outline" id="winterOfferCall">Call +91 74395 09302</a>
       </div>
       <button class="winter-dismiss" id="productsOverlayDismiss" type="button">Maybe later</button>
-      <div><a class="winter-products-link" id="winterProductsLink" href="#products">Explore our hair-care range</a></div>
+      <div>
+        <a class="winter-products-link" id="winterPriceListLink" href="#price-list">View service price list</a>
+        <a class="winter-products-link" id="winterProductsLink" href="#products">Explore our hair-care range</a>
+      </div>
     </div>
   </div>
 
@@ -855,6 +907,7 @@
           <ul class="service-list">
             <li>Manicure & Pedicure</li>
             <li>Nail Extensions</li>
+            <li>Nail Art — Advance Booking Required</li>
             <li>Waxing & Threading</li>
             <li>Bridal Beauty Packages</li>
           </ul>
@@ -891,6 +944,45 @@
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- Hair & Grooming Price Guide -->
+  <section class="price-guide section" id="price-list" aria-labelledby="priceGuideTitle">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Sanvila Salon Menu</p>
+        <h2 class="section-title" id="priceGuideTitle">Hair & Grooming <em>Price Guide</em></h2>
+        <p class="section-subtitle">A quick guide to selected salon services. Ask our team for a consultation and your final quote.</p>
+      </div>
+      <div class="price-guide-grid">
+        <article class="price-guide-card reveal">
+          <h3>Cuts & Grooming</h3>
+          <div class="price-guide-row"><span>Men’s Haircut</span><strong>₹300</strong></div>
+          <div class="price-guide-row"><span>Kids’ Haircut — Boy</span><strong>₹200</strong></div>
+          <div class="price-guide-row"><span>Kids’ Haircut — Girl</span><strong>₹500</strong></div>
+          <div class="price-guide-row"><span>Women’s Haircut</span><strong>₹600</strong></div>
+          <div class="price-guide-row"><span>Beard Trimming</span><strong>₹100</strong></div>
+          <div class="price-guide-row"><span>Hair Wash & Blow Dry</span><strong>₹500</strong></div>
+        </article>
+        <article class="price-guide-card reveal">
+          <h3>Colour & Hair Treatments</h3>
+          <div class="price-guide-row"><span>Hair Colour</span><strong>From ₹1,500</strong></div>
+          <div class="price-guide-row"><span>Regular Hair Spa (L’Oréal)</span><strong>₹1,500</strong></div>
+          <div class="price-guide-row"><span>Premium Hair Spa (Caviar)</span><strong>₹2,500</strong></div>
+          <div class="price-guide-row"><span>Hair Botox Treatment</span><strong>₹5,000</strong></div>
+          <div class="price-guide-row"><span>Nanoplastia</span><strong>₹6,000</strong></div>
+          <div class="price-guide-row"><span>Smoothening / Straightening</span><strong>From ₹3,000</strong></div>
+        </article>
+        <article class="price-guide-card reveal">
+          <h3>Beauty & Facials</h3>
+          <div class="price-guide-row"><span>Regular Facial</span><strong>₹1,000</strong></div>
+          <div class="price-guide-row"><span>Premium Facial</span><strong>₹1,500</strong></div>
+          <div class="price-guide-row"><span>Skin Cleaning</span><strong>₹500</strong></div>
+        </article>
+      </div>
+      <p class="price-guide-note">Hair colour pricing depends on hair length. Smoothening / straightening pricing is an approximate starting estimate; final pricing depends on hair length and volume and will be confirmed after consultation.</p>
+      <p class="price-guide-cta"><a href="https://wa.me/917439509302?text=Hi%20Sanvila%2C%20I%27d%20like%20to%20ask%20about%20your%20service%20prices." target="_blank" rel="noopener noreferrer">Ask about a service or book on WhatsApp →</a></p>
     </div>
   </section>
 
@@ -1258,6 +1350,7 @@
       var ctaBtn = document.getElementById('productsOverlayCta');
       var callBtn = document.getElementById('winterOfferCall');
       var productsLink = document.getElementById('winterProductsLink');
+      var priceListLink = document.getElementById('winterPriceListLink');
       var STORAGE_KEY = 'sanvilaWinterOfferSeen';
 
       function hideOverlay() {
@@ -1282,6 +1375,7 @@
       if (ctaBtn) ctaBtn.addEventListener('click', hideOverlay);
       if (callBtn) callBtn.addEventListener('click', hideOverlay);
       if (productsLink) productsLink.addEventListener('click', hideOverlay);
+      if (priceListLink) priceListLink.addEventListener('click', hideOverlay);
       overlay.addEventListener('click', function (e) {
         if (e.target === overlay) hideOverlay();
       });
