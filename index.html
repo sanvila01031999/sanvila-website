@@ -476,6 +476,28 @@
       font-size: 1rem !important;
       font-style: italic;
     }
+    .winter-sale-highlight {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 0 auto 34px;
+      padding: 18px 22px;
+      border: 1px solid rgba(201,169,110,0.45);
+      background: rgba(201,169,110,0.06);
+      color: #d9bd7d;
+    }
+    .winter-sale-highlight strong { color: #f5f0e8; }
+    .winter-sale-highlight a { color: #d9bd7d; text-decoration: underline; text-underline-offset: 3px; }
+    .winter-membership-note {
+      margin: 0 0 12px !important;
+      color: #d9bd7d !important;
+      font-family: 'Jost', sans-serif !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     .winter-package-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -646,14 +668,15 @@
     <div class="ob-dot"></div>
   </div>
 
-  <!-- Winter Spa Packages Announcement Overlay -->
+  <!-- Winter Sale and spa package announcement -->
   <div class="products-overlay winter-offer-overlay" id="productsOverlay" role="dialog" aria-modal="true" aria-labelledby="winterOfferTitle">
     <div class="products-overlay-card winter-offer-card">
-      <button class="products-overlay-close" id="productsOverlayClose" aria-label="Close winter package offer">&times;</button>
+      <button class="products-overlay-close" id="productsOverlayClose" aria-label="Close winter sale offer">&times;</button>
       <p class="products-overlay-eyebrow">✦ SANVILA PRESENTS ✦</p>
-      <h3 id="winterOfferTitle">Winter Package <em>Offers</em></h3>
-      <p class="winter-offer-tagline">A season of warmth. A little time for you.</p>
+      <h3 id="winterOfferTitle">Winter Sale: <em>30% Off Spa</em></h3>
+      <p class="winter-offer-tagline">Flat 30% off individual spa treatments · Valid December 4–11, 2026 · Membership packages excluded.</p>
 
+      <p class="winter-membership-note">Membership packages — separate offers; not included in the 30% sale</p>
       <div class="winter-package-grid">
         <article class="winter-package-card">
           <p class="winter-package-name">Yearly Spa Package · 12 Months</p>
@@ -679,7 +702,7 @@
       <p class="winter-session-note">Each spa session includes 60 minutes of treatment plus 10 minutes for a shower.</p>
       <p class="winter-welcome">✦ Welcome drink with every package visit ✦</p>
       <div class="products-overlay-actions winter-offer-actions">
-        <a href="https://wa.me/917439509302?text=Hi%20Sanvila%2C%20I%27d%20like%20to%20know%20about%20your%20winter%20spa%20packages." target="_blank" class="btn btn-gold" id="productsOverlayCta" rel="noopener noreferrer">WhatsApp to Book</a>
+        <a href="https://wa.me/917439509302?text=Hi%20Sanvila%2C%20I%27d%20like%20to%20book%20an%20individual%20spa%20treatment%20with%20the%20Winter%20Sale%2030%25%20discount." target="_blank" class="btn btn-gold" id="productsOverlayCta" rel="noopener noreferrer">WhatsApp to Book</a>
         <a href="tel:+917439509302" class="btn btn-outline" id="winterOfferCall">Call +91 74395 09302</a>
         <a href="https://share.google/Sp7yLPO5nJPFoNYBQ" target="_blank" class="btn btn-outline" id="winterOfferDirections" rel="noopener noreferrer">Get Directions</a>
       </div>
@@ -873,6 +896,11 @@
         <p class="section-eyebrow">What We Offer</p>
         <h2 class="section-title">Our <em>Signature</em> Services</h2>
         <p class="section-subtitle">A curated menu of beauty and wellness treatments crafted to restore, transform, and delight.</p>
+      </div>
+      <div class="winter-sale-highlight reveal">
+        <strong>Winter Sale: Flat 30% off individual spa treatments</strong>
+        <span>December 4–11, 2026 · Membership packages excluded</span>
+        <a href="#booking">Ask us to book</a>
       </div>
       <div class="services-grid">
 
